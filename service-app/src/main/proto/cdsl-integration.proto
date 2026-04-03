@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package cdsl_integration;
+
+option java_package = "com.organization.java.account.creation.service.grpc.client.cdsl";
+option java_multiple_files = true;
+
+message CdslUserRequest {
+  string profile_id = 1;
+  string user_data_json = 2;
+}
+
+message CdslBatchRequest {
+  repeated CdslUserRequest users = 1;
+}
+
+message CdslUserResponse {
+  string profile_id = 1;
+  bool success = 2;
+  string message = 3;
+  string demat_account_number = 4;
+}
+
+message CdslBatchResponse {
+  repeated CdslUserResponse responses = 1;
+}
+
+service CdslIntegrationService {
+  rpc VerifyCdslBatch(CdslBatchRequest) returns (CdslBatchResponse);
+}

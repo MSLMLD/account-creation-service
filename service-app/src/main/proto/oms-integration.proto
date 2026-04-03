@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package oms_integration;
+
+option java_package = "com.organization.java.account.creation.service.grpc.client.oms";
+option java_multiple_files = true;
+
+message OmsUserSyncRequest {
+  string profile_id = 1;
+  string account_status = 2;
+  string exchange_account_id = 3;
+}
+
+message OmsUserSyncResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+service OmsIntegrationService {
+  rpc SyncAccountStatus(OmsUserSyncRequest) returns (OmsUserSyncResponse);
+}

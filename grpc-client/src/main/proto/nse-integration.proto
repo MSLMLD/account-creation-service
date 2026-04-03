@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package nse_integration;
+
+option java_package = "com.organization.java.account.creation.service.grpc.client.nse";
+option java_multiple_files = true;
+
+message NseUserRequest {
+  string profile_id = 1;
+  repeated string segments = 2; // e.g., ["CUR", "EQ", "FO", "COM"]
+  repeated string exchanges = 3; // e.g., ["NSE", "BSE", "MCX"]
+  string user_data_json = 4;
+}
+
+message NseBatchRequest {
+  repeated NseUserRequest users = 1;
+}
+
+message NseUserResponse {
+  string profile_id = 1;
+  bool success = 2;
+  string message = 3;
+  string exchange_account_id = 4;
+}
+
+message NseBatchResponse {
+  repeated NseUserResponse responses = 1;
+}
+
+service NseIntegrationService {
+  rpc CreateNseAccountBatch(NseBatchRequest) returns (NseBatchResponse);
+}

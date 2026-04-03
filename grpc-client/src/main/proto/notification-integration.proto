@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package notification_integration;
+
+option java_package = "com.organization.java.account.creation.service.grpc.client.notification";
+option java_multiple_files = true;
+
+message AccountActivationNotificationRequest {
+  string profile_id = 1;
+  string notification_message = 2;
+  bool send_email = 3;
+  bool send_popup = 4;
+}
+
+message AccountActivationNotificationResponse {
+  bool success = 1;
+  string tracking_id = 2;
+}
+
+service NotificationIntegrationService {
+  rpc SendAccountActivationNotification(AccountActivationNotificationRequest) returns (AccountActivationNotificationResponse);
+}

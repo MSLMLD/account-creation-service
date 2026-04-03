@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package account_creation;
+
+option java_package = "com.organization.java.account.creation.service.grpc";
+option java_multiple_files = true;
+
+message InitiateAccountCreationRequest {
+  string profile_id = 1;
+  string user_data = 2;
+}
+
+message InitiateAccountCreationResponse {
+  bool accepted = 1;
+  string message = 2;
+  string tracking_id = 3;
+}
+
+service AccountCreationService {
+  rpc InitiateAccountCreation(InitiateAccountCreationRequest) returns (InitiateAccountCreationResponse);
+}

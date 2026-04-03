@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package cvl_integration;
+
+option java_package = "com.organization.java.account.creation.service.grpc.client.cvl";
+option java_multiple_files = true;
+
+message CvlUserRequest {
+  string profile_id = 1;
+  string pan_card = 2;
+  string user_data_json = 3;
+}
+
+message CvlBatchRequest {
+  repeated CvlUserRequest users = 1;
+}
+
+message CvlUserResponse {
+  string profile_id = 1;
+  bool success = 2;
+  string message = 3;
+  string reference_id = 4;
+}
+
+message CvlBatchResponse {
+  repeated CvlUserResponse responses = 1;
+}
+
+service CvlIntegrationService {
+  rpc VerifyCvlBatch(CvlBatchRequest) returns (CvlBatchResponse);
+}

@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package profile_integration;
+
+option java_package = "com.organization.java.account.creation.service.grpc.client.profile";
+option java_multiple_files = true;
+
+message ProfileStatusUpdateRequest {
+  string profile_id = 1;
+  string global_status = 2;
+}
+
+message ProfileStatusUpdateResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+service ProfileIntegrationService {
+  rpc UpdateProfileStatus(ProfileStatusUpdateRequest) returns (ProfileStatusUpdateResponse);
+}
